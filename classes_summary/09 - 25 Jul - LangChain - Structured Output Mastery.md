@@ -103,6 +103,33 @@ flowchart TD
 ### 🛠️ Tool Strategy
 > *For models that don't support native structured output, LangChain uses tool calling to fake the same guarantee — a "synthetic tool call" under the hood.*
 
+  User Input
+            |
+            v
+    Define Pydantic Schema
+            |
+            v
+  LangChain Tool Strategy
+            |
+            v
+  Convert Schema into Tool
+            |
+            v
+     Send Tool Definition
+          to LLM
+            |
+            v
+     LLM Generates Tool Call
+            |
+            v
+     Extract Tool Arguments
+            |
+            v
+     Validate Using Pydantic
+            |
+            v
+    Structured Response Object
+
 ```python
 from langchain.agents.structured_output import ToolStrategy, ProviderStrategy
 
