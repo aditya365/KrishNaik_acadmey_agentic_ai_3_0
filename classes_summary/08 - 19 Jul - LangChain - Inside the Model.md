@@ -166,7 +166,18 @@ for response in responses:
 - 📌 **Three ways to call a model, now fully covered:** `.invoke()` (single call), `.stream()` (progressive output), `.batch()` (parallel, independent requests) — and yes, batching and streaming can be combined (`batch_as_completed`) for the best of both.
 
 ---
+##Runnable Interface Methods
 
+1. Core execution methods
+Method	Input	Output	Purpose
+invoke()	Single input	Single output	Execute a runnable once
+ainvoke()	Single input	Awaitable output	Asynchronously execute a runnable
+batch()	List of inputs	List of outputs	Execute multiple inputs concurrently
+abatch()	List of inputs	Awaitable list of outputs	Asynchronously execute multiple inputs
+batch_as_completed()	List of inputs	Iterator of (index, output)	Return results as each input completes
+abatch_as_completed()	List of inputs	Async iterator of (index, output)	Asynchronously return results as each input completes
+
+---
 ## 🛠️ Tool Binding — How a Model Learns What It Can Call
 
 > **The core idea:** a raw model has no built-in awareness of any function in the codebase — it can't magically know a `get_weather()` function exists just because it's sitting in the same file. **Binding** is the explicit act of telling the model, *"here is the list of tools available to you, and here's what each one does."* Once bound, the model can reference those tools in its replies — but binding itself does not connect the model to live execution; it only makes the model *aware*.
