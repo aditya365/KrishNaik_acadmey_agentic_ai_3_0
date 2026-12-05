@@ -166,11 +166,11 @@ for response in responses:
 - 📌 **Three ways to call a model, now fully covered:** `.invoke()` (single call), `.stream()` (progressive output), `.batch()` (parallel, independent requests) — and yes, batching and streaming can be combined (`batch_as_completed`) for the best of both.
 
 ---
-##Runnable Interface Methods
+## Runnable Interface Methods
 
-# LangChain Runnable Interface Methods
+#### LangChain Runnable Interface Methods
 
-## 1. Core Execution Methods
+#### 1. Core Execution Methods
 
 | Method | Input | Output | Purpose |
 |---|---|---|---|
@@ -181,7 +181,7 @@ for response in responses:
 | `batch_as_completed()` | List of inputs | Iterator of `(index, output)` | Return results as each input completes |
 | `abatch_as_completed()` | List of inputs | Async iterator of `(index, output)` | Asynchronously return results as each input completes |
 
-## 2. Streaming Methods
+#### 2. Streaming Methods
 
 | Method | Input | Output | Purpose |
 |---|---|---|---|
@@ -189,7 +189,7 @@ for response in responses:
 | `astream()` | Single input | Async iterator of chunks | Asynchronously stream output |
 | `astream_events()` | Single input | Async iterator of events | Stream detailed execution events |
 
-## 3. Configuration and Customization Methods
+#### 3. Configuration and Customization Methods
 
 | Method | Purpose | Example Use |
 |---|---|---|
@@ -203,7 +203,7 @@ for response in responses:
 | `assign()` | Add new fields to dictionary output | Add calculated information |
 | `pick()` | Select specific fields from dictionary output | Extract required fields |
 
-## 4. Composition Methods and Operators
+#### 4. Composition Methods and Operators
 
 | Method / Operator | Purpose | Example |
 |---|---|---|
@@ -214,7 +214,7 @@ for response in responses:
 | `RunnablePassthrough` | Pass input through unchanged | Preserve original input |
 | `RunnableLambda` | Convert a Python function into a Runnable | Add custom processing logic |
 
-## 5. Quick Reference
+#### 5. Quick Reference
 
 | Requirement | Method |
 |---|---|
