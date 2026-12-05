@@ -168,14 +168,72 @@ for response in responses:
 ---
 ##Runnable Interface Methods
 
-1. Core execution methods
-Method	Input	Output	Purpose
-invoke()	Single input	Single output	Execute a runnable once
-ainvoke()	Single input	Awaitable output	Asynchronously execute a runnable
-batch()	List of inputs	List of outputs	Execute multiple inputs concurrently
-abatch()	List of inputs	Awaitable list of outputs	Asynchronously execute multiple inputs
-batch_as_completed()	List of inputs	Iterator of (index, output)	Return results as each input completes
-abatch_as_completed()	List of inputs	Async iterator of (index, output)	Asynchronously return results as each input completes
+# LangChain Runnable Interface Methods
+
+## 1. Core Execution Methods
+
+| Method | Input | Output | Purpose |
+|---|---|---|---|
+| `invoke()` | Single input | Single output | Execute a runnable once |
+| `ainvoke()` | Single input | Awaitable output | Asynchronously execute a runnable |
+| `batch()` | List of inputs | List of outputs | Execute multiple inputs concurrently |
+| `abatch()` | List of inputs | Awaitable list of outputs | Asynchronously execute multiple inputs |
+| `batch_as_completed()` | List of inputs | Iterator of `(index, output)` | Return results as each input completes |
+| `abatch_as_completed()` | List of inputs | Async iterator of `(index, output)` | Asynchronously return results as each input completes |
+
+## 2. Streaming Methods
+
+| Method | Input | Output | Purpose |
+|---|---|---|---|
+| `stream()` | Single input | Iterator of chunks | Stream output incrementally |
+| `astream()` | Single input | Async iterator of chunks | Asynchronously stream output |
+| `astream_events()` | Single input | Async iterator of events | Stream detailed execution events |
+
+## 3. Configuration and Customization Methods
+
+| Method | Purpose | Example Use |
+|---|---|---|
+| `bind()` | Bind additional arguments to a runnable | Set model parameters |
+| `with_config()` | Attach configuration to a runnable | Set tags, metadata, callbacks |
+| `with_retry()` | Retry execution when failures occur | Handle temporary API failures |
+| `with_fallbacks()` | Define alternative runnables if the primary fails | Switch to another LLM |
+| `with_listeners()` | Attach lifecycle listeners | Track execution start and end |
+| `with_alisteners()` | Attach asynchronous lifecycle listeners | Async monitoring |
+| `with_types()` | Specify input and output types | Improve type information |
+| `assign()` | Add new fields to dictionary output | Add calculated information |
+| `pick()` | Select specific fields from dictionary output | Extract required fields |
+
+## 4. Composition Methods and Operators
+
+| Method / Operator | Purpose | Example |
+|---|---|---|
+| `pipe()` | Connect one runnable to another | `prompt.pipe(model)` |
+| `\|` | Compose Runnables sequentially | `prompt \| model \| parser` |
+| `map()` | Apply a runnable to each item in a list | `runnable.map()` |
+| `RunnableParallel` | Execute multiple runnables in parallel | Run multiple processing branches |
+| `RunnablePassthrough` | Pass input through unchanged | Preserve original input |
+| `RunnableLambda` | Convert a Python function into a Runnable | Add custom processing logic |
+
+## 5. Quick Reference
+
+| Requirement | Method |
+|---|---|
+| Execute one request | `invoke()` |
+| Execute one request asynchronously | `ainvoke()` |
+| Get response incrementally | `stream()` |
+| Stream asynchronously | `astream()` |
+| Process multiple inputs | `batch()` |
+| Process multiple inputs asynchronously | `abatch()` |
+| Get results as soon as they finish | `batch_as_completed()` |
+| Async results as soon as they finish | `abatch_as_completed()` |
+| Monitor execution events | `astream_events()` |
+| Retry failed executions | `with_retry()` |
+| Switch to another model on failure | `with_fallbacks()` |
+| Configure execution metadata | `with_config()` |
+| Connect prompt, model and parser | `pipe()` / `|` |
+| Execute multiple branches in parallel | `RunnableParallel` |
+
+**Note:** This is a list of commonly used Runnable APIs and related composition primitives. Exact availability and signatures may vary by LangChain version.
 
 ---
 ## 🛠️ Tool Binding — How a Model Learns What It Can Call
