@@ -103,7 +103,8 @@ flowchart TD
 ### 🛠️ Tool Strategy
 > *For models that don't support native structured output, LangChain uses tool calling to fake the same guarantee — a "synthetic tool call" under the hood.*
 
- ```User Input
+ ```
+User Input
     ↓
 Define Pydantic Schema
     ↓
@@ -119,7 +120,8 @@ Extract Tool Arguments
     ↓
 Validate Using Pydantic
     ↓
-Structured Response Object```
+Structured Response Object
+```
 
 ```python
 from langchain.agents.structured_output import ToolStrategy, ProviderStrategy
@@ -131,6 +133,7 @@ structured_model = model.with_structured_output(
         tool_message_content="Booking details captured successfully."
     )
 )
+
 ```
 
 - Works almost anywhere tool calling works — a reliable fallback, at the cost of slightly more overhead than the native provider path.
