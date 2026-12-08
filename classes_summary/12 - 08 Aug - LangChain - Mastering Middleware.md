@@ -219,6 +219,9 @@ For most simple agents, and even for something like an enterprise RAG chatbot ha
 On tools like Claude Code or Cursor building agents without any framework like LangChain at all — using MCP connections and plain instructions instead — Mayank noted this is doing essentially the same thing under a different name: those tools use "hooks" where LangChain uses "middleware." The meaningful difference is that agents built this way generally aren't deployable as standalone applications — they remain local, developer-facing tools rather than production services.
 
 ---
+Mayank explained these middlewares using Ticket booking app, especially the HITL part. How we can respond with command.
+Refer notes for this.
+---
 
 ## 🗺️ What's Next
 
@@ -233,7 +236,8 @@ flowchart LR
 Today's session was scoped specifically to make sure the concept of middleware, and every built-in type LangChain ships, was fully understood. Writing **custom middleware** from scratch is the explicit focus of the next class.
 
 ---
-
+Ticket booking app demo with Summarization, HITL: https://colab.research.google.com/drive/1Qt9uU2HhDvtFTWwbbFBYxK86jJypv1w_#scrollTo=G8prLtu1q1fU
+---
 ## 💬 Live Q&A Highlights
 
 | Question | Answer |
