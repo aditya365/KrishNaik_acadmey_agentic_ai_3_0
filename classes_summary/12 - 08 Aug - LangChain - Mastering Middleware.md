@@ -17,6 +17,12 @@
 
 Middleware exists to give developers tighter control over what happens inside an agent. Mayank motivated this with a blunt example: as things stood before today, nothing stopped an agent from replying rudely if asked to, and nothing automatically flagged personal information handed to it. This isn't a flaw in how agents were built — the agent already has everything it needs in terms of model, tools, prompts, and messages — but developers still need a way to intervene in what happens *between* those components.
 
+### Few scenarios where we use Middleware
+1. Tracking agent behavior with logging, analytics and debugging
+2. Transforming prompts, tool selection and output formatting
+3. Adding retries, fallbacks and early termination logic
+4. Applying rate limits, guardrails and PII detection
+
 ```mermaid
 flowchart LR
     A["📨 Request"] --> M1["🧵 before model"]
