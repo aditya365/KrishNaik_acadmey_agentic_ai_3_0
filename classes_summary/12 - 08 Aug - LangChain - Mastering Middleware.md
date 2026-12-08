@@ -23,7 +23,8 @@ Middleware exists to give developers tighter control over what happens inside an
 3. Adding retries, fallbacks and early termination logic
 4. Applying rate limits, guardrails and PII detection
 
-<img width="231" height="252" alt="image" src="https://github.com/user-attachments/assets/d269ac05-eb6d-4f9a-80bc-68e3b07e601c" />
+<img width="621" height="682" alt="image" src="https://github.com/user-attachments/assets/bc01cb9c-c06a-4f02-b768-ac262d0ef654" />
+
 
 
 ```mermaid
@@ -40,9 +41,15 @@ flowchart LR
     style M3 fill:#f59e0b,color:#fff
 ```
 
-Middleware hooks into six points around the agentic loop: before the agent runs, after it runs, before and after the model is called, and before and after a tool is called. Mayank noted this same idea shows up under different names elsewhere — Google's Agent Development Kit calls the equivalent concept a "callback" — but the underlying pattern is universal across serious agent frameworks, not a LangChain-specific quirk.
+Middleware hooks into **six points around the agentic loop:** before the agent runs, after it runs, before and after the model is called, and before and after a tool is called. Mayank noted this same idea shows up under different names elsewhere — Google's Agent Development Kit calls the equivalent concept a "callback" — but the underlying pattern is universal across serious agent frameworks, not a LangChain-specific quirk.
+
+<img width="862" height="437" alt="image" src="https://github.com/user-attachments/assets/e3a496e9-91f1-4c5b-ad21-08246decb876" />
+
 
 He also grounded it for anyone with a general software background: this is really the same control that any developer already has when writing regular code — deciding what happens before or after a given action runs. Middleware is that same idea, applied specifically to the agent's execution flow and given a name that fits the agent world.
+
+<img width="935" height="312" alt="image" src="https://github.com/user-attachments/assets/cc240132-28c7-46df-ba1e-a4914f8c36d7" />
+
 
 ---
 
