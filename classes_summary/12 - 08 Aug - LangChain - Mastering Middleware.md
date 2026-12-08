@@ -94,6 +94,8 @@ Human-in-the-loop middleware pauses agent execution so a human can approve, edit
 
 The reasoning is straightforward once tool calls are understood as the point where an agent actually changes something in the real world. Everything before a tool call is just the model reasoning; the tool call is the "hands" doing something. That's precisely the moment worth pausing on, not the model's internal reasoning beforehand.
 
+$\color{yellow}{\text{HITL needs checkpointer as it stops and runs again}}$
+
 ### The Demo
 
 ```python
