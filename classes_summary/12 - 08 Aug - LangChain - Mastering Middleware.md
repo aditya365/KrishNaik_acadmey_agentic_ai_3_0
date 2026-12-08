@@ -23,6 +23,9 @@ Middleware exists to give developers tighter control over what happens inside an
 3. Adding retries, fallbacks and early termination logic
 4. Applying rate limits, guardrails and PII detection
 
+<img width="231" height="252" alt="image" src="https://github.com/user-attachments/assets/d269ac05-eb6d-4f9a-80bc-68e3b07e601c" />
+
+
 ```mermaid
 flowchart LR
     A["📨 Request"] --> M1["🧵 before model"]
