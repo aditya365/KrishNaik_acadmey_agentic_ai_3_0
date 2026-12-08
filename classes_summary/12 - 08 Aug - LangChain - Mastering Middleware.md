@@ -202,7 +202,7 @@ A recurring point of confusion was whether PII protection counts as a "guardrail
 
 ## 🧩 Multiple Middlewares Together
 
-<p>A natural question was how LangChain decides which middleware runs first when several are attached to the same agent. The short answer: not randomly. Middlewares are generally written so they don't collide with each other, and where ordering does matter, it <span style="color:green">either follows a defined priority or simply the order they're declared in. </span> Multiple middlewares can be attached to a single agent without issue — there's no need for a separate agent per concern.</p>
+<p>A natural question was how LangChain decides which middleware runs first when several are attached to the same agent. The short answer: not randomly. Middlewares are generally written so they don't collide with each other, and where ordering does matter, it $\color{green}{\text{either follows a defined priority or simply the order they're declared in.}}$ Multiple middlewares can be attached to a single agent without issue — there's no need for a separate agent per concern.</p>
 
 ---
 
